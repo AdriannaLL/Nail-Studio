@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>My designs | Nail Studio</title>
+    <link rel="stylesheet" href="/css/studio.css">
+    <link rel="stylesheet" href="/css/designs.css">
+</head>
+
+<body class="designs-page">
+    <header class="topbar">
+        <a class="logo logo-link" href="/studio">Nail Studio</a>
+        <div class="top-actions">
+            <a class="btn btn-dark" href="/studio">New set</a>
+            <div class="account">
+                <button class="icon-btn" id="account-btn" aria-label="Account" aria-expanded="false" aria-controls="account-menu" title="Account">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        </button>
+                <div class="account-menu" id="account-menu" hidden>
+                    <p>Logged in as <strong id="user-name"></strong></p>
+                    <a class="menu-link" href="/studio">Studio</a>
+                    <button class="btn" id="logout">Log out</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="designs">
+        <div class="designs-head">
+            <h2>My designs</h2>
+            <p class="count" id="count"></p>
+        </div>
+        <p class="hint" id="status">Loading your sets...</p>
+        <div class="design-grid" id="grid"></div>
+    </main>
+
+    <dialog class="dialog" id="rename-dialog" aria-labelledby="rename-heading">
+        <form id="rename-form" novalidate>
+            <h2 id="rename-heading">Rename set</h2>
+            <label class="field">
+        <span>Name</span>
+        <input name="title" maxlength="60" autocomplete="off" required>
+      </label>
+            <p class="form-error" id="rename-error" role="alert" hidden></p>
+            <div class="dialog-buttons">
+                <button class="text-btn" type="button" data-close>Cancel</button>
+                <button class="btn btn-dark" type="submit">Save</button>
+            </div>
+        </form>
+    </dialog>
+
+    <p class="toast" id="toast" role="status" hidden></p>
+
+    <script type="module" src="/js/designs.js"></script>
+    <script type="module" src="/js/account.js"></script>
+</body>
+
+</html>

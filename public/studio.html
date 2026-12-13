@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Studio | Nail Studio</title>
+    <link rel="stylesheet" href="/css/studio.css">
+</head>
+
+<body>
+    <div class="studio">
+        <header class="topbar">
+            <h1 class="logo">Nail Studio</h1>
+            <div class="top-actions">
+                <button class="icon-btn" id="undo" data-action="undo" aria-label="Undo" title="Undo">
+          <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
+        </button>
+                <button class="icon-btn" id="redo" data-action="redo" aria-label="Redo" title="Redo">
+          <svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg>
+        </button>
+                <button class="text-btn" data-action="export">Export</button>
+                <button class="btn btn-dark" id="save" data-action="save-set">Save</button>
+                <div class="account">
+                    <button class="icon-btn" id="account-btn" aria-label="Account" aria-expanded="false" aria-controls="account-menu" title="Account">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          </button>
+                    <div class="account-menu" id="account-menu" hidden>
+                        <p>Logged in as <strong id="user-name"></strong></p>
+                        <a class="menu-link" href="/designs">My designs</a>
+                        <a class="menu-link" href="/studio">New set</a>
+                        <button class="menu-link" data-action="reset-set">Clear this set</button>
+                        <button class="btn" id="logout">Log out</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="workspace">
+            <div class="board" id="board"></div>
+
+            <div class="stage-area">
+                <div class="stage-top">
+                    <span id="nail-name"></span>
+                    <div class="stage-buttons">
+                        <button class="text-btn" data-action="copy-all">Copy to all</button>
+                        <button class="text-btn" data-action="reset-nail">Reset nail</button>
+                    </div>
+                </div>
+                <div class="stage" id="stage"></div>
+                <div class="charm-bar" id="charm-bar" hidden></div>
+            </div>
+        </main>
+
+        <aside class="panel">
+            <nav class="tabs" id="tabs">
+                <button class="tab" data-action="tab" data-value="ai">AI</button>
+                <button class="tab" data-action="tab" data-value="shape">Shape</button>
+                <button class="tab" data-action="tab" data-value="color">Color</button>
+                <button class="tab" data-action="tab" data-value="finish">Finish</button>
+                <button class="tab" data-action="tab" data-value="tip">Tip</button>
+                <button class="tab" data-action="tab" data-value="charms">Charms</button>
+            </nav>
+            <div class="panel-body" id="panel"></div>
+        </aside>
+    </div>
+
+    <dialog class="dialog" id="save-dialog" aria-labelledby="save-heading">
+        <form id="save-form" novalidate>
+            <h2 id="save-heading">Save set</h2>
+            <label class="field">
+        <span>Name</span>
+        <input name="title" maxlength="60" autocomplete="off" required>
+      </label>
+            <p class="form-error" id="save-error" role="alert" hidden></p>
+            <div class="dialog-buttons">
+                <button class="text-btn" type="button" data-close>Cancel</button>
+                <button class="btn btn-dark" type="submit">Save</button>
+            </div>
+        </form>
+    </dialog>
+
+    <p class="toast" id="toast" role="status" hidden></p>
+
+    <script type="module" src="/js/studio.js"></script>
+    <script type="module" src="/js/account.js"></script>
+</body>
+
+</html>

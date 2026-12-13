@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Log in | Nail Studio</title>
+    <link rel="stylesheet" href="/css/auth.css">
+</head>
+
+<body>
+    <main class="auth">
+        <form class="auth-card" id="auth-form" data-mode="login" novalidate>
+            <div class="auth-art" id="art" aria-hidden="true"></div>
+            <h1 class="logo">Nail Studio</h1>
+            <p class="sub">Welcome back. Log in to keep designing.</p>
+
+            <label class="field">
+        <span>Username</span>
+        <input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="24" required>
+      </label>
+            <label class="field">
+        <span>Password</span>
+        <input name="password" type="password" autocomplete="current-password" maxlength="72" required>
+      </label>
+
+            <p class="error" id="error" role="alert" hidden></p>
+            <button class="btn btn-dark" type="submit">Log in</button>
+            <p class="switch">New here? <a href="/signup">Create an account</a></p>
+        </form>
+    </main>
+
+    <script type="module" src="/js/auth.js"></script>
+</body>
+
+</html>
