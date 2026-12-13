@@ -11,7 +11,7 @@ if (!process.env.MONGODB_URI) {
 await mongoose.connect(process.env.MONGODB_URI);
 
 const passwordHash = await bcrypt.hash('test', 12);
-await User.findOneAndUpdate({ username: 'test' }, { username: 'test', passwordHash }, { upsert: true, runValidators: true }, );
+await User.findOneAndUpdate({ username: 'test' }, { username: 'test', email: 'test@nailstudio.app', passwordHash }, { upsert: true, runValidators: true });
 
 console.log('Test account ready: username "test", password "test"');
 await mongoose.disconnect();

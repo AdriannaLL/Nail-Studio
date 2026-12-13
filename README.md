@@ -1,6 +1,6 @@
 # Nail Studio
 
-**Live app:** _add Render link here_
+**Live app:** https://nail-studio-xfe5.onrender.com
 **Test account:** username `test` / password `test`
 
 ## The problem
@@ -36,6 +36,30 @@ The AI isn't the whole app. It gives you a starting point inside a real editor:
 | GET / POST | `/api/designs` | List / save sets |
 | GET / PUT / PATCH / DELETE | `/api/designs/:id` | Open / update / rename / delete a set |
 | POST | `/api/ai/design` | Text or photo → set |
+
+### Database schema
+
+MongoDB with two collections (plus `sessions`, which connect-mongo manages).
+
+**users**
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `username` | String | required, unique, lowercase, 3-24 characters |
+| `email` | String | unique, lowercase |
+| `passwordHash` | String | bcrypt hash, the password itself is never stored |
+| `createdAt`, `updatedAt` | Date | automatic |
+
+**designs**
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `owner` | ObjectId | the user who made it |
+| `title` | String | up to 60 characters |
+| `shape` | String | almond, coffin, square, etc. |
+| `length` | Number | nail length |
+| `nails` | Array | 5 nails, each with `color`, `finish`, `accent`, `tip` (`style`, `color`, `shift`) and `charms` (`type`, `x`, `y`, `size`, `rotation`, `color`) |
+| `createdAt`, `updatedAt` | Date | automatic |
 
 ## Run it locally
 
