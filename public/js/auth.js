@@ -29,6 +29,9 @@ form.addEventListener('submit', async e => {
     if (!data.username.trim() || !data.password) {
         return showError('Enter a username and password.');
     }
+    if (mode === 'signup' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) {
+        return showError('Enter a valid email.');
+    }
     if (mode === 'signup' && data.password !== data.confirm) {
         return showError('Passwords do not match.');
     }
@@ -40,7 +43,7 @@ form.addEventListener('submit', async e => {
         const res = await fetch(`/api/auth/${mode}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ username: data.username, password: data.password }),
+            body: JSON.stringify({ username: data.username, email: data.email, password: data.password }),
         });
         const body = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(body.error || 'Something went wrong. Try again.');
